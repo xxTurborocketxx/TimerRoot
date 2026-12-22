@@ -60,6 +60,7 @@ REQUIRED = [
     "do_group_exit", "vm_munmap", "mmap_region", "filemap_fdatawait_range",
     "synchronize_rcu", "io_wq_submit_work", "__flush_workqueue",
     "drain_workqueue",
+    "root_user", "init_ucounts", "init_groups",
     "__tracepoint_sys_exit", "selinux_state", "init_user_ns", "init_cred",
 ]
 

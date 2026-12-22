@@ -41,6 +41,22 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
           "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
 
+      # The vendored ic-timer asset is recompiled here with the ASUS AI2401
+      # profile (this fork's device): the static NDK build replaces the
+      # shipped binary before Gradle packages it.
+      - name: Build ic-timer core (ASUS AI2401 profile)
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n1)"
+          fi
+          NDK="$ANDROID_HOME/ndk/27.1.12297006"
+          if [ ! -d "$NDK" ]; then
+            yes | "$SDKMANAGER" --install "ndk;27.1.12297006" >/dev/null
+          fi
+          ANDROID_NDK_HOME="$NDK" sh core/build.sh apk-gradle/app/src/main/assets/ic-timer asus_ai2401
+          file apk-gradle/app/src/main/assets/ic-timer
+
       # Optional: set the four repository secrets (IC_KEYSTORE_BASE64 =
       # base64 of a .jks, plus store password, key alias and key password)
       # to get a properly signed release APK. Without them the release

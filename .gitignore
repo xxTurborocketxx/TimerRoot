@@ -14,3 +14,6 @@ core/out/
 # Local test artifacts
 *.log
 __pycache__/
+boot.img
+ic-syms.txt
+artifacts/

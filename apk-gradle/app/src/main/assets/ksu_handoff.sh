@@ -35,7 +35,7 @@ TAG="[ksu]"
 now_s() { read -r _t _ < /proc/uptime 2>/dev/null && echo "$_t"; }
 say() { echo "$TAG [$(now_s)] $*"; }
 
-KNOWN="me.weishu.kernelsu com.sukisu.ultra org.bakasu.bakasu \
+KNOWN="me.weishu.kernelsu com.sukisu.ultra com.sukisu.nova org.bakasu.bakasu \
 com.resukisu.resukisu com.sakisu.sakisu com.sevenk.core \
 com.sevenkimimasy.love me.inkdye.vivoksu com.rifsxd.ksunext me.yuki.fina"
 
@@ -263,6 +263,34 @@ PRE_DMESG=$(dmesg 2>/dev/null | grep -iE 'module|sig_enforce|signature|kernelsu|
 PRE_DMESG_TAIL=$(dmesg 2>/dev/null | tail -n 10 | sed 's/^/[ksu] dmesg /')
 
 DONE=0
+# User-supplied ksud (the app's "Custom ksud" entry): try it before the
+# manager APKs, so any root manager can be handed off to.
+CUSTOM_KSUD=${IC_CUSTOM_KSUD:-}
+if [ -n "$CUSTOM_KSUD" ] && [ -x "$CUSTOM_KSUD" ]; then
+	say "custom ksud: $CUSTOM_KSUD"
+	say "  version: $(timeout 5 "$CUSTOM_KSUD" --version 2>&1 | head -n 1)"
+	if ! ksu_live; then
+		late_one "$CUSTOM_KSUD" --allow-shell --kmi "$KMI" ||
+			late_one "$CUSTOM_KSUD" --allow-shell ||
+			{ [ -n "$PKG" ] && late_one "$CUSTOM_KSUD" --allow-shell --package-name "$PKG"; }
+	fi
+	# Install the userspace even when the LKM is already live: that is
+	# what creates /data/adb/ksu/bin/su on a stock device.
+	if module_present || ksu_live; then
+		out=$(timeout 180 "$CUSTOM_KSUD" install 2>&1)
+		rc=$?
+		if [ -n "$out" ]; then
+			printf '%s\n' "$out" | sed 's/^/[ksu]   /'
+		else
+			say "  install rc=$rc (empty output)"
+		fi
+		wait_live 30
+	fi
+	if ksu_live; then
+		DONE=1
+		PKG_OK="(custom ksud)"
+	fi
+fi
 for p in $CANDS; do
 	[ "$DONE" = "1" ] && break
 	apk=$(apk_of "$p")

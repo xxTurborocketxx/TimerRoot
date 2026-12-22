@@ -4,6 +4,19 @@ Release bodies are generated from this file: the "What's new" section of a
 tagged release is the section below its version heading, published verbatim
 by the release workflow. Newest first.
 
+## Unreleased
+
+- **ASUS ROG Phone 8 (AI2401_D) built-in offsets**: the symbol table for
+  kernel `6.1.157-android14-11-geadf9a793a09-ab15952308` ships as an asset
+  and is pushed automatically on a matching kernel, so no boot.img parse
+  step is needed before a run.
+- **SukiSU Nova** added to the ROOT manager dropdown (and to the
+  handoff script's known-manager list, package `com.sukisu.nova`).
+- **Custom ksud**: a new dropdown entry lets you pick any `ksud`
+  binary from storage; the handoff pushes it and tries it before
+  extracting one from a manager APK, so any root manager can be used
+  without being on the known list.
+
 ## v0.33
 
 Bundles the run-UX and diagnosis rounds since v0.32.

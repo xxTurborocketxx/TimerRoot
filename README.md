@@ -107,6 +107,7 @@ Built-in offsets — model + firmware version match — no parsing required:
 | PD2309 / V2309 | 16.2.15.0 |
 | PD2445 / V2445 | 16.1.16.0 |
 | Motorola Edge 50 Ultra (`ctwo`) | GKI `6.1.157-android14-11`, build `36e2a-a4560` (`CTWOMOTO` profile) |
+| ASUS ROG Phone 8 (`AI2401_D`) | kernel `6.1.157-android14-11-geadf9a793a09-ab15952308` (built-in symbol table) |
 
 Any other device running the **identical GKI image**
 `6.1.157-android14-11-gb3d4cdadf339-ab16160610` (the full `uname -r`) is
@@ -139,8 +140,13 @@ family, or a different kernel version entirely — see the
 The dropdown (and the handoff script) knows these managers — install one,
 pick it or use *Auto-detect*:
 
-KernelSU, KernelSU-Next, SukiSU Ultra, BakaSU, ReSukiSU (old package
+KernelSU, KernelSU-Next, SukiSU Ultra, SukiSU Nova, BakaSU, ReSukiSU (old package
 name), SakiSU, FinaSU, 7kimisu (two package ids), vivoKSU.
+
+The last entry, **Custom ksud (upload)**, takes a `ksud` binary of your
+choice: pick it in the app and the handoff uses that file instead of
+extracting one from a manager APK, so any root manager can be handed off
+to without being on the known list.
 
 ## Requirements
 
